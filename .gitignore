@@ -1,0 +1,17 @@
+# Build-Artefakte (werden von init.sh erzeugt)
+build/
+
+# AWS-Credentials niemals committen
+.aws/
+credentials
+*.pem
+
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Heruntergeladene Analyse-Resultate (werden von test.sh erzeugt)
+test/results/*.json

@@ -1,0 +1,6 @@
+# Shell-Skripte und Konfiguration immer mit LF speichern,
+# sonst laufen sie unter Linux nicht (Fehler "$'\r': command not found").
+*.sh   text eol=lf
+*.env  text eol=lf
+*.mjs  text eol=lf
+*.md   text eol=lf

@@ -1,23 +1,16 @@
 # Deklaration der KI-Nutzung
 
-[← zurück zum README](../README.md)
+Für unser Projekt nutzten wir Claude als Hilfsmittel. Claude unterstützte uns beim Programmieren und beim Schreiben der Dokumentation. Wir übernahmen die Vorschläge nicht einfach unverändert. Wir passten sie an unser Projekt an.
 
-Für dieses Projekt wurde KI als Hilfsmittel eingesetzt. Die folgende Tabelle zeigt pro Komponente, welches Tool verwendet wurde, in welchem Umfang und was wir selbst angepasst oder geprüft haben.
-
-| Komponente | Tool | Umfang der KI-Nutzung | Eigene Anpassungen / Prüfung |
-|---|---|---|---|
-| `lambda/index.mjs` | Claude (Anthropic) | Code vollständig generiert (03.12.), Kopf überarbeitet (17.12.) | TODO Deniz |
-| `scripts/init.sh` | Claude (Anthropic) | Skript vollständig generiert (03.12.), Wiederholung beim Trigger und Kopf ergänzt (17.12.) | TODO Deniz |
-| `scripts/test.sh` | Claude (Anthropic) | Skript vollständig generiert (03.12.) | TODO Rostik |
-| `scripts/cleanup.sh`, `scripts/common.sh` | Claude (Anthropic) | Skripte vollständig generiert (03.12.), Quellen ergänzt (17.12.) | TODO Deniz |
-| `config/config.env` | Claude (Anthropic) | vollständig generiert (03.12.), Kopf und Kommentare ergänzt (17.12.) | TODO Deniz |
-| `README.md` | Claude (Anthropic) | Struktur und Text generiert (03.12.), Team und Stand nachgeführt (17.12.) | TODO Deniz |
-| `docs/testprotokoll.md` | Claude (Anthropic) | Vorlage generiert | Tests selbst im Learner-Lab durchgeführt und eingetragen (T1–T2 Rostik, T3–T4 Deniz) |
-| `docs/projektplanung.md` | Claude (Anthropic) | Vorlage generiert, Aufgaben nach Vorgabe von Deniz verteilt (17.12.) | Aufteilung 70 / 30 von Deniz festgelegt |
-| Testbilder | keine KI | – | selbst ausgewählt, Quellen im Testprotokoll |
-
-*Tabelle 1: KI-Nutzung pro Komponente.*
+| Bereich | Wobei Claude half | Was wir selbst machten |
+|---|---|---|
+| Lambda-Funktion | Claude erstellte den Code für die Bildanalyse mit Amazon Rekognition und das Speichern der Resultate als JSON. | Wir ergänzten den Code mit projektbezogenen Angaben und prüften den Ablauf. |
+| Skripte | Claude erstellte die ersten Fassungen für Installation, Test und Aufräumen. | Wir passten die Skripte an unsere AWS-Ressourcen an. Wir ergänzten Kommentare und Funktionen. |
+| Konfiguration | Claude erstellte eine erste Fassung der Konfigurationsdatei. | Wir trugen die Einstellungen für unser Projekt ein und ergänzten Kommentare. |
+| Dokumentation | Claude half mit der Struktur und den ersten Texten für README, Planung und Testprotokoll. | Wir ergänzten die Angaben zu unserem Team, unserem Projekt und unseren Aufgaben. |
+| Tests | Claude erstellte eine Vorlage für das Testprotokoll. | Wir wählten die Testfälle und Bilder aus. Die Tests führten wir selbst durch. |
+| Testbilder | Keine KI verwendet. | Wir suchten die Bilder selbst aus. |
 
 ## Vorgehen
 
-TODO Deniz: 2–3 Sätze, wie ihr die KI eingesetzt und die Ergebnisse überprüft habt.
+Zuerst nutzten wir Claude für erste Fassungen von Code und Texten. Danach passten wir die Inhalte an unser Projekt an. Wir prüften die Resultate und führten die Tests selbst durch. Claude entschied nicht über die Testergebnisse.

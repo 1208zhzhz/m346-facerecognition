@@ -7,7 +7,7 @@
 | Kürzel | Name | GitHub-Benutzer | Hauptverantwortung | Anteil |
 |---|---|---|---|---|
 | P1 | Deniz Kurt | `1208zhzhz` | Repository, Infrastruktur (Init-, Cleanup-Skript, Konfiguration, Trigger), Lambda-Funktion, README, Testfälle T3–T4, KI-Deklaration | ca. 70 % |
-| P2 | Rostik | `TODO Rostik` | Erweiterungen in `test.sh` und `cleanup.sh`, Testfälle T1–T2, Gesamtfazit, Schlusskontrolle auf frischem Lab | ca. 30 % |
+| P2 | Rostyslav Kulynych | `Rostik919` | Erweiterungen in `test.sh` und `cleanup.sh`, Testfälle T1–T2, Gesamtfazit, Schlusskontrolle auf frischem Lab | ca. 30 % |
 
 *Tabelle 1: Teammitglieder und Hauptverantwortung.*
 

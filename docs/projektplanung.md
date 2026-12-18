@@ -59,7 +59,7 @@ gantt
 
 | Datum | Problem | Lösung / Rückmeldung Lehrperson |
 |---|---|---|
-| 10.12. | Projektauftrag verlangt Dreiergruppen, wir sind nur zu zweit | Projekt zu zweit durchgeführt, Aufgaben entsprechend aufgeteilt (siehe Tabelle 1) |
+| Projektstart (im Unterricht) | Projektauftrag nennt Dreiergruppen, unser Team besteht aus zwei Personen | Die Teams wurden zu Projektbeginn mit der Lehrperson festgelegt, unser Zweierteam war von Anfang an so definiert und erlaubt. Aufgaben entsprechend auf zwei Personen aufgeteilt (siehe Tabelle 1) |
 | 18.12. | AWS CLI meldete `InvalidClientTokenId` | Credentials neu aus „AWS Details“ kopiert, inklusive `aws_session_token` |
 | 18.12. | `jq` fehlte in der VM, `apt` war durch automatische Updates blockiert | `jq` direkt von GitHub heruntergeladen und installiert |
 

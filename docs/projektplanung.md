@@ -30,7 +30,7 @@
 | 11 | Testfälle T1, T2 und T4 durchführen und protokollieren | P2 | 17.12. | erledigt (18.12.) |
 | 12 | KI-Deklaration und Probleme nachführen | P1 | 17.12. | erledigt (18.12.) |
 | 13 | Gesamtfazit Testprotokoll | P2 | 18.12. | erledigt (18.12.) |
-| 14 | Schlusskontrolle: Inbetriebnahme gemäss README auf frischem Lab | P2 | 18.12. | offen |
+| 14 | Schlusskontrolle: Inbetriebnahme gemäss README auf frischem Lab | P2 | 18.12. | erledigt (18.12., durchgeführt von P1) |
 | 15 | Abgabe (Link per Teams an Lehrperson) | P1 | 18.12.2026 | erledigt (18.12.) |
 
 *Tabelle 2: Aufgaben, Verantwortliche und Termine. «Geplant bis» ist die ursprüngliche Planung, in «Status» steht das tatsächliche Datum.*

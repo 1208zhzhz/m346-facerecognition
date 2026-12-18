@@ -125,8 +125,6 @@ Das Init-Skript
 
 Das Skript kann **beliebig oft** ausgeführt werden. Bereits vorhandene Komponenten werden übernommen bzw. aktualisiert.
 
-> **Hinweis:** Wer keinen eigenen Linux-Client hat, kann alles in der **AWS CloudShell** ausführen (in der AWS-Konsole oben auf das Terminal-Symbol). Dort sind AWS CLI, git, zip und jq bereits installiert und die Zugangsdaten gesetzt.
-
 **Andere Namen verwenden** (ohne Datei-Anpassung):
 
 ```bash
@@ -151,7 +149,7 @@ Ohne Parameter wird das erste Bild aus `test/images/` verwendet. Das Skript läd
   Dwayne Johnson                       99.99 %
 -------------------------------------------------------------------
   Erkannt: 1   |   Nicht erkannte Gesichter: 0
-  Dauer vom Upload bis zum Resultat: 3 Sekunden
+  Dauer vom Upload bis zum Resultat: 11 Sekunden
 ===================================================================
 ```
 

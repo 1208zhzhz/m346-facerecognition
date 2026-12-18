@@ -133,11 +133,34 @@
 **Fazit:** Beide Skripte laufen auch bei mehrfacher Ausführung fehlerfrei. Vorhandene Komponenten werden erkannt und aktualisiert statt doppelt erstellt. Beim ersten Wiederholungslauf von test.sh brach der Upload einmal mit `AWS_IO_SOCKET_TIMEOUT` ab. Das war ein kurzes Netzwerkproblem der VM, der direkt folgende Lauf war erfolgreich. Die Anforderung an die Idempotenz ist erfüllt.
 
 **Massnahmen/Empfehlungen:**
-- Die AWS CLI gab beim Prüfen der Buckets einen überflüssigen JSON-Block aus (`"AccessPointAlias": false`, siehe Abbildung 4). **Umgesetzt am 18.12.2026:** Diese Ausgabe wird in `init.sh` und `cleanup.sh` jetzt unterdrückt.
+- Die AWS CLI gab beim Prüfen der Buckets einen überflüssigen JSON-Block aus (`"AccessPointAlias": false`, siehe Abbildung 4). **Umgesetzt am 18.12.2026:** Diese Ausgabe wird in `init.sh` und `cleanup.sh` jetzt unterdrückt (Nachweis: Abbildung 6 in der Schlusskontrolle).
 - Bei Netzwerkfehlern könnte `test.sh` den Upload automatisch wiederholen.
+
+---
+
+## Schlusskontrolle – frische Installation gemäss README
+
+| | |
+|---|---|
+| **Testperson** | Deniz Kurt |
+| **Testzeitpunkt** | 18.12.2026 18:55 |
+| **Vorgehen** | `./scripts/cleanup.sh -y` (alle AWS-Komponenten gelöscht), Repository frisch geklont, danach nur die Befehle aus dem README ausgeführt |
+| **Ziel** | Nachweis, dass der Service ohne zusätzliche Schritte gemäss README in Betrieb genommen werden kann (Kriterium A1) |
+
+![Schlusskontrolle – init.sh auf leerem Lab](images/schlusskontrolle-init.png)
+
+*Abbildung 6: init.sh nach dem Löschen aller Komponenten. Buckets und Lambda-Funktion werden neu erstellt, ohne überflüssige JSON-Ausgabe.*
+
+![Schlusskontrolle – test.sh nach frischer Installation](images/schlusskontrolle-test.png)
+
+*Abbildung 7: test.sh nach der frischen Installation. Dwayne Johnson wird mit 99.99 % erkannt, die Dauer bis zum Resultat betrug 11 Sekunden.*
+
+**Fazit:** Nach dem vollständigen Löschen liess sich der Service allein mit den Befehlen aus dem README wieder in Betrieb nehmen. `cleanup.sh -y`, `init.sh` und `test.sh` liefen fehlerfrei. Die Zeitmessung in `test.sh` (Aufgabe 7a) funktioniert. Die Schlusskontrolle ist erfolgreich.
+
+**Massnahmen/Empfehlungen:** Keine.
 
 ---
 
 ## Gesamtfazit
 
-Der FaceRecognition-Service funktioniert wie gefordert. Alle vier Testfälle waren erfolgreich: Einzelne und mehrere bekannte Personen werden zuverlässig erkannt, unbekannte Gesichter werden korrekt ausgewiesen, und beide Skripte lassen sich mehrfach ausführen. Vom Upload bis zum Resultat vergingen jeweils nur wenige Sekunden; seit dem 18.12.2026 gibt `test.sh` diese Dauer zusätzlich aus. Verbesserungspotenzial gibt es bei der Ausgabe von unsicheren Treffern (unter 90 %) und bei der automatischen Wiederholung nach Netzwerkfehlern.
+Der FaceRecognition-Service funktioniert wie gefordert. Alle vier Testfälle waren erfolgreich: Einzelne und mehrere bekannte Personen werden zuverlässig erkannt, unbekannte Gesichter werden korrekt ausgewiesen, und beide Skripte lassen sich mehrfach ausführen. Vom Upload bis zum Resultat vergingen jeweils nur wenige Sekunden; seit dem 18.12.2026 gibt `test.sh` diese Dauer zusätzlich aus (bei der Schlusskontrolle 11 Sekunden). Auch eine frische Installation gemäss README funktionierte ohne zusätzliche Schritte. Verbesserungspotenzial gibt es bei der Ausgabe von unsicheren Treffern (unter 90 %) und bei der automatischen Wiederholung nach Netzwerkfehlern.

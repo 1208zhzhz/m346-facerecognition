@@ -7,7 +7,7 @@ Cloud-Service zur Erkennung bekannter Persönlichkeiten auf Fotos mit **AWS S3**
 | **Modul** | M346 – Cloudlösungen konzipieren und realisieren |
 | **Schule** | GBS St.Gallen |
 | **Team** | Deniz Kurt ([@1208zhzhz](https://github.com/1208zhzhz)), Rostyslav Kulynych ([@Rostik919](https://github.com/Rostik919)) |
-| **Stand** | Service und Skripte umgesetzt, Testprotokoll in Arbeit |
+| **Stand** | Abgeschlossen, Service getestet (siehe [Testprotokoll](docs/testprotokoll.md)) |
 | **Abgabe** | 18.12.2026 |
 
 ## Inhaltsverzeichnis

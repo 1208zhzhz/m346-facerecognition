@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Umgebung** | AWS Academy Learner-Lab, Region `us-east-1` |
-| **Client** | `<z. B. Ubuntu 24.04 (WSL)>`, AWS CLI `<Version>` |
+| **Client** | Ubuntu 22.04.1 LTS, aws-cli/2.39.1|
 | **Lambda-Runtime** | Node.js 22.x |
 | **Vorgehen** | `./scripts/init.sh`, danach `./scripts/test.sh <Bild>` |
 
@@ -79,19 +79,26 @@ Massnahmen/Empfehlungen: Treffer unter 90 % sollten in der Ausgabe als „unsich
 | | |
 |---|---|
 | **Testperson** | Deniz Kurt |
-| **Testzeitpunkt** | `<TT.MM.2026 HH:MM>` |
-| **Testbild** | `test/images/<datei>.jpg` (z. B. eigenes Foto mit Einverständnis) |
-| **Befehl** | `./scripts/test.sh test/images/<datei>.jpg` |
+| **Testzeitpunkt** | 18.12.2026 18:04 |
+| **Testbild** | `test/images/Floyd-Morris-Remake-1024x879-1.jpg` |
+| **Befehl** | `./scripts/test.sh test/images/Floyd-Morris-Remake-1024x879-1.jpg` |
 
 ![T3 – Ausgabe des Test-Skripts](images/t3-test-output.png)
 
-*Abbildung 3: Keine bekannte Persönlichkeit erkannt, ein Gesicht unter „Nicht erkannte Gesichter“.*
+*Abbildung 3: Ausgabe von test.sh. Keine bekannte Persönlichkeit erkannt, ein Gesicht unter „Nicht erkannte Gesichter“.*
 
-**Fazit:** `<…>`
+| Prüfpunkt | Erwartet | Ergebnis |
+|---|---|---|
+| Upload in In-Bucket | Datei hochgeladen | ✅ |
+| Lambda ausgelöst, JSON im Out-Bucket | JSON innerhalb von 100 s vorhanden | ✅ |
+| `CelebrityFaces` | leer (0 erkannt) | ✅ |
+| `UnrecognizedFaces` | mindestens 1 Gesicht | ✅ (1) |
 
-**Massnahmen/Empfehlungen:** `<…>`
+*Tabelle 4: Prüfpunkte T3.*
 
----
+**Fazit:** Auf dem Foto wurde keine bekannte Persönlichkeit erkannt. Das Gesicht wurde korrekt unter „Nicht erkannte Gesichter“ aufgeführt. Der Service liefert auch ohne Treffer eine gültige JSON-Datei, und das Test-Skript gibt das Ergebnis verständlich aus. Der Test ist erfolgreich.
+
+**Massnahmen/Empfehlungen:** Keine. Rekognition erkennt nur Personen aus der eigenen Prominenten-Datenbank. Unbekannte Personen werden darum bewusst nicht benannt.
 
 T4 – Mehrfache Ausführung der Skripte
 | | |

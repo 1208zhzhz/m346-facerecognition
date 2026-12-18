@@ -6,8 +6,8 @@
 
 | Kürzel | Name | GitHub-Benutzer | Hauptverantwortung | Anteil |
 |---|---|---|---|---|
-| P1 | Deniz Kurt | `1208zhzhz` | Repository, Infrastruktur (Init-, Cleanup-Skript, Konfiguration, Trigger), Lambda-Funktion, README, Testfälle T3–T4, KI-Deklaration | ca. 70 % |
-| P2 | Rostyslav Kulynych | `Rostik919` | Erweiterungen in `test.sh` und `cleanup.sh`, Testfälle T1–T2, Gesamtfazit, Schlusskontrolle auf frischem Lab | ca. 30 % |
+| P1 | Deniz Kurt | `1208zhzhz` | Repository, Infrastruktur (Init-, Cleanup-Skript, Konfiguration, Trigger), Lambda-Funktion, README, Testfall T3, KI-Deklaration | ca. 70 % |
+| P2 | Rostyslav Kulynych | `Rostik919` | Erweiterungen in `test.sh` und `cleanup.sh`, Testfälle T1, T2 und T4, Gesamtfazit, Schlusskontrolle auf frischem Lab | ca. 30 % |
 
 *Tabelle 1: Teammitglieder und Hauptverantwortung.*
 
@@ -15,7 +15,7 @@
 
 | # | Aufgabe | Verantwortlich | Geplant bis | Status |
 |---|---|---|---|---|
-| 1 | Repository erstellen, Struktur, `.gitignore`, Rostik und Lehrperson einladen | P1 | 03.12. | Repo erledigt, Einladungen offen |
+| 1 | Repository erstellen, Struktur, `.gitignore`, Rostik und Lehrperson einladen | P1 | 03.12. | erledigt (18.12.) |
 | 2 | Technischer Durchstich: Init-Skript mit Buckets und Lambda | P1 | 05.12. | erledigt (17.12.) |
 | 3 | Lambda: Rekognition-Aufruf, Konsolenausgabe und JSON-Ablage | P1 | 08.12. | erledigt (17.12.) |
 | 4 | S3-Trigger und Berechtigung im Init-Skript | P1 | 08.12. | erledigt (17.12.) |
@@ -26,12 +26,12 @@
 | 7b | `cleanup.sh`: Option `-y` zum Löschen ohne Rückfrage | P2 | 17.12. | offen |
 | 8 | Cleanup-Skript, Idempotenz beider Skripte | P1 | 12.12. | erledigt (17.12.) |
 | 9 | README mit Architektur, Inbetriebnahme, Verwendung | P1 | 15.12. | erledigt (17.12.) |
-| 10 | Testfälle T3–T4 durchführen und protokollieren | P1 | 17.12. | offen |
-| 11 | Testfälle T1–T2 durchführen und protokollieren | P2 | 17.12. | offen |
-| 12 | KI-Deklaration und Probleme nachführen | P1 | 17.12. | offen |
+| 10 | Testfall T3 durchführen und protokollieren | P1 | 17.12. | erledigt (18.12.) |
+| 11 | Testfälle T1, T2 und T4 durchführen und protokollieren | P2 | 17.12. | offen |
+| 12 | KI-Deklaration und Probleme nachführen | P1 | 17.12. | erledigt (18.12.) |
 | 13 | Gesamtfazit Testprotokoll | P2 | 18.12. | offen |
 | 14 | Schlusskontrolle: Inbetriebnahme gemäss README auf frischem Lab | P2 | 18.12. | offen |
-| 15 | Abgabe (Link per Teams an Lehrperson) | P1 | 18.12.2026 | offen |
+| 15 | Abgabe (Link per Teams an Lehrperson) | P1 | 18.12.2026 | erledigt (18.12.) |
 
 *Tabelle 2: Aufgaben, Verantwortliche und Termine. «Geplant bis» ist die ursprüngliche Planung, in «Status» steht das tatsächliche Datum.*
 
@@ -59,6 +59,8 @@ gantt
 
 | Datum | Problem | Lösung / Rückmeldung Lehrperson |
 |---|---|---|
-| TODO | TODO | TODO |
+| 10.12. | Projektauftrag verlangt Dreiergruppen, wir sind nur zu zweit | Projekt zu zweit durchgeführt, Aufgaben entsprechend aufgeteilt (siehe Tabelle 1) |
+| 18.12. | AWS CLI meldete `InvalidClientTokenId` | Credentials neu aus „AWS Details“ kopiert, inklusive `aws_session_token` |
+| 18.12. | `jq` fehlte in der VM, `apt` war durch automatische Updates blockiert | `jq` direkt von GitHub heruntergeladen und installiert |
 
 *Tabelle 3: Aufgetretene Probleme.*

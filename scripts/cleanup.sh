@@ -1,27 +1,38 @@
 #!/usr/bin/env bash
-# -----------------------------------------------------------------------------
-# cleanup.sh – entfernt alle Komponenten des FaceRecognition-Service
-# (Buckets inkl. Inhalt, Lambda-Funktion, CloudWatch-Log-Gruppe)
+-----------------------------------------------------------------------------
+cleanup.sh – entfernt alle Komponenten des FaceRecognition-Service
+(Buckets inkl. Inhalt, Lambda-Funktion, CloudWatch-Log-Gruppe)
 #
-# Autor:   Deniz Kurt (mit KI-Unterstützung erstellt, siehe docs/ki-nutzung.md)
-# Datum:   03.12.2026, überarbeitet 17.12.2026
-# Quellen: https://docs.aws.amazon.com/cli/latest/reference/s3/rb.html
-#          https://docs.aws.amazon.com/cli/latest/reference/lambda/delete-function.html
-#          https://docs.aws.amazon.com/cli/latest/reference/logs/delete-log-group.html
-# -----------------------------------------------------------------------------
+Aufruf: ./scripts/cleanup.sh       (mit Rückfrage)
+./scripts/cleanup.sh -y    (ohne Rückfrage)
+#
+Autoren: Deniz Kurt, Rostyslav Kulynych
+Datum:   18.12.2026 (Option -y ergänzt durch Rostyslav Kulynych)
+-----------------------------------------------------------------------------
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 require_tools aws
 load_config
 
+Option -y: ohne Rückfrage löschen
+AUTO_CONFIRM=false
+if [[ "${1:-}" == "-y" ]]; then
+  AUTO_CONFIRM=true
+fi
+
 info "Folgende Komponenten werden gelöscht:"
 print_components
-read -r -p "Wirklich löschen? (j/N) " answer
-[[ "$answer" =~ ^[jJyY]$ ]] || { info "Abgebrochen."; exit 0; }
+
+if [[ "$AUTO_CONFIRM" == false ]]; then
+  read -r -p "Wirklich löschen? (j/N) " answer
+  [[ "$answer" =~ ^[jJyY]$ ]]  { info "Abgebrochen."; exit 0; }
+else
+  info "Option -y gesetzt, lösche ohne Rückfrage."
+fi
 
 for bucket in "$IN_BUCKET" "$OUT_BUCKET"; do
-  if aws s3api head-bucket --bucket "$bucket" 2>/dev/null; then
+  if aws s3api head-bucket --bucket "$bucket" >/dev/null 2>&1; then
     aws s3 rb "s3://$bucket" --force >/dev/null
     ok "Bucket gelöscht: $bucket"
   else
@@ -37,6 +48,6 @@ else
 fi
 
 aws logs delete-log-group --log-group-name "/aws/lambda/$LAMBDA_NAME" 2>/dev/null \
-  && ok "Log-Gruppe gelöscht" || true
+  && ok "Log-Gruppe gelöscht"  true
 
 ok "Aufräumen abgeschlossen."

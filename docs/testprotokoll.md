@@ -26,41 +26,51 @@
 
 ---
 
-## T1 – Foto mit einer bekannten Person
-
+T1 – Foto mit einer bekannten Person
 | | |
 |---|---|
-| **Testperson** | Rostik |
-| **Testzeitpunkt** | `<TT.MM.2026 HH:MM>` |
-| **Testbild** | `test/images/<datei>.jpg` (Quelle: `<Link Wikimedia Commons>`) |
-| **Befehl** | `./scripts/test.sh test/images/<datei>.jpg` |
+| Testperson | Rostyslav Kulynych |
+| Testzeitpunkt | 18.12.2026 18:18 |
+| Testbild | test/images/Dwayne_Johnson-1809_(cropped).jpg (Quelle: Wikimedia Commons) |
+| Befehl | ./scripts/test.sh "test/images/Dwayne_Johnson-1809_(cropped).jpg" |
 
 ![T1 – Ausgabe des Test-Skripts](images/t1-test-output.png)
 
-*Abbildung 1: Ausgabe von test.sh. Die Person `<Name>` wurde mit `<xx.xx>` % erkannt.*
+Abbildung 1: Ausgabe von test.sh. Dwayne Johnson wurde mit 99.99 % erkannt.
 
-**Fazit:** `<Wurde die Person korrekt erkannt? Wie hoch ist die MatchConfidence? Erfüllt / nicht erfüllt?>`
+Fazit: Die abgebildete Person wurde korrekt als Dwayne Johnson erkannt. Die MatchConfidence liegt bei 99.99 % und damit deutlich über 90 %. Upload, Auslösen der Lambda-Funktion, JSON-Ablage und Download funktionierten ohne Fehler. Der Test ist erfolgreich.
 
-**Massnahmen/Empfehlungen:** `<z. B. keine / Bild mit höherer Auflösung verwenden>`
+Massnahmen/Empfehlungen: Keine.
 
 ---
 
-## T2 – Foto mit mehreren bekannten Personen
-
+T2 – Foto mit mehreren bekannten Personen
 | | |
 |---|---|
-| **Testperson** | Rostik |
-| **Testzeitpunkt** | `<TT.MM.2026 HH:MM>` |
-| **Testbild** | `test/images/<datei>.jpg` (Quelle: `<Link>`) |
-| **Befehl** | `./scripts/test.sh test/images/<datei>.jpg` |
+| Testperson | Rostyslav Kulynych |
+| Testzeitpunkt | 18.12.2026 18:19 |
+| Testbild | test/images/GettyImages-2234412294.jpg (Quelle: Getty Images, Nr. 2234412294, nur zu Testzwecken) |
+| Befehl | ./scripts/test.sh test/images/GettyImages-2234412294.jpg |
 
 ![T2 – Ausgabe des Test-Skripts](images/t2-test-output.png)
 
-*Abbildung 2: Ausgabe von test.sh mit mehreren erkannten Personen.*
+Abbildung 2: Ausgabe von test.sh mit 7 erkannten Personen.
 
-**Fazit:** `<…>`
+| Name | MatchConfidence |
+|---|---|
+| Bas Rutten | 99.96 % |
+| Oleksandr Usyk | 99.98 % |
+| Mark Kerr | 99.29 % |
+| Ryan Bader | 99.98 % |
+| Dwayne Johnson | 99.98 % |
+| Kevin Drew | 76.00 % |
+| Emily Blunt | 99.90 % |
 
-**Massnahmen/Empfehlungen:** `<…>`
+Tabelle 3: Erkannte Personen in T2.
+
+Fazit: Alle 7 Personen auf dem Gruppenfoto wurden erkannt, es gibt keine nicht erkannten Gesichter. Sechs Treffer haben eine MatchConfidence über 99 %. „Kevin Drew“ wurde nur mit 76 % erkannt und ist damit deutlich unsicherer, möglicherweise eine Fehlerkennung. Der Service verarbeitet mehrere Gesichter in einem Bild korrekt. Der Test ist erfolgreich.
+
+Massnahmen/Empfehlungen: Treffer unter 90 % sollten in der Ausgabe als „unsicher“ markiert werden, damit Fehlerkennungen sofort auffallen.
 
 ---
 
@@ -83,24 +93,51 @@
 
 ---
 
-## T4 – Mehrfache Ausführung der Skripte
-
+T4 – Mehrfache Ausführung der Skripte
 | | |
 |---|---|
-| **Testperson** | Deniz Kurt |
-| **Testzeitpunkt** | `<TT.MM.2026 HH:MM>` |
-| **Befehl** | `./scripts/init.sh` 2× nacheinander, danach `./scripts/test.sh` 2× |
+| Testperson | Rostyslav Kulynych |
+| Testzeitpunkt | 18.12.2026 18:20 |
+| Befehl | ./scripts/init.sh erneut ausgeführt, danach ./scripts/test.sh mit demselben Bild wie in T1 |
+| Ziel | Nachweis, dass beide Skripte mehrfach fehlerfrei laufen (Kriterium A4) |
 
-![T4 – Zweite Ausführung von init.sh](images/t4-init-rerun.png)
+![T4 – Erneute Ausführung von init.sh](images/t4-init-rerun.png)
 
-*Abbildung 4: Zweiter Lauf von init.sh – Buckets „existiert bereits“, Lambda „aktualisiert“.*
+Abbildung 4: Erneuter Lauf von init.sh. Buckets „existiert bereits“, Lambda-Funktion „aktualisiert“.
 
-**Fazit:** `<…>`
+![T4 – Erneute Ausführung von test.sh](images/t4-test-rerun.png)
 
-**Massnahmen/Empfehlungen:** `<…>`
+Abbildung 5: Erneuter Lauf von test.sh mit demselben Bild. Das alte Resultat wird ersetzt, Ergebnis identisch mit T1.
+
+| Prüfpunkt | Erwartet | Ergebnis |
+|---|---|---|
+| Buckets | „Bucket existiert bereits“, kein Fehler | :white_check_mark: |
+| Lambda | „Lambda-Funktion aktualisiert“ | :white_check_mark: |
+| Trigger | Berechtigung und Trigger neu gesetzt, kein Konflikt | :white_check_mark: |
+| test.sh | Neues Resultat, gleiche Person mit 99.99 % | :white_check_mark: |
+
+Tabelle 5: Prüfpunkte für die mehrfache Ausführung.
+
+Fazit: Beide Skripte laufen auch bei mehrfacher Ausführung fehlerfrei. Vorhandene Komponenten werden erkannt und aktualisiert statt doppelt erstellt. Beim ersten Wiederholungslauf von test.sh brach der Upload einmal mit AWS_IO_SOCKET_TIMEOUT ab. Das war ein kurzes Netzwerkproblem der VM, der direkt folgende Lauf war erfolgreich. Die Anforderung an die Idempotenz ist erfüllt.
+
+Massnahmen/Empfehlungen: Die AWS CLI gibt beim Prüfen der Buckets einen überflüssigen JSON-Block aus ("AccessPointAlias": false). Diese Ausgabe sollte im Init-Skript unterdrückt werden. Bei Netzwerkfehlern könnte test.sh den Upload automatisch wiederholen.
 
 ---
 
-## Gesamtfazit
-
-`<2–4 Sätze: Funktioniert der Service wie gefordert? Was ist aufgefallen (z. B. Dauer bis zum Resultat, Erkennungsqualität bei kleinen Gesichtern)? Was könnte verbessert werden?>`
+Gesamtfazit
+Der FaceRecognition-Service funktioniert wie gefordert. Alle vier Testfälle waren erfolgreich: Einzelne und mehrere bekannte Personen werden zuverlässig erkannt, unbekannte Gesichter werden korrekt ausgewiesen, und beide Skripte lassen sich mehrfach ausführen. Vom Upload bis zum Resultat vergingen jeweils nur wenige Sekunden. Verbesserungspotenzial gibt es bei der Ausgabe von unsicheren Treffern (unter 90 %), bei der automatischen Wiederholung nach Netzwerkfehlern und bei der überflüssigen JSON-Ausgabe im Init-Skript.
+git pull
+git add .
+git commit -m "docs: Testprotokoll T1, T2, T4 und Gesamtfazit"
+git push
+-
+-
+-
+-
+-
+-
+-
+git clone https://github.com/1208zhzhz/m346-facerecognition.git
+cd m346-facerecognition
+git config user.name "Rostyslav Kulynych"
+git config user.email "rostyslav.kulynych@edu.gbssg.ch"

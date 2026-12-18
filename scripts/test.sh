@@ -4,13 +4,13 @@
 #   1. Foto in den In-Bucket hochladen
 #   2. Warten, bis die JSON-Analyse im Out-Bucket liegt
 #   3. JSON nach test/results/ herunterladen
-#   4. Erkannte Personen mit MatchConfidence ausgeben
+#   4. Erkannte Personen mit MatchConfidence und Dauer ausgeben
 #
 # Aufruf: ./scripts/test.sh [pfad/zum/foto.jpg]
 #         (ohne Parameter wird das erste Bild aus test/images/ verwendet)
 #
-# Autor:   Deniz Kurt (mit KI-Unterstützung erstellt, siehe docs/ki-nutzung.md)
-# Datum:   03.12.2026, überarbeitet 17.12.2026
+# Autoren: Deniz Kurt, Rostyslav Kulynych
+# Datum:   18.12.2026 (Zeitmessung ergänzt durch Rostyslav Kulynych)
 # Quellen: https://docs.aws.amazon.com/cli/latest/reference/s3api/wait/object-exists.html
 #          https://jqlang.github.io/jq/manual/
 # -----------------------------------------------------------------------------
@@ -43,6 +43,7 @@ print_components
 aws s3 rm "s3://$OUT_BUCKET/$RESULT_KEY" >/dev/null 2>&1 || true
 
 # --- 1. Upload ----------------------------------------------------------------
+START_TIME="$(date +%s)"   # Startzeit für die Zeitmessung (Sekunden seit 1970)
 aws s3 cp "$IMAGE" "s3://$IN_BUCKET/$FILE_NAME" --only-show-errors
 ok "Hochgeladen nach s3://$IN_BUCKET/$FILE_NAME"
 
@@ -53,6 +54,8 @@ if ! aws s3api wait object-exists --bucket "$OUT_BUCKET" --key "$RESULT_KEY"; th
   aws logs tail "/aws/lambda/$LAMBDA_NAME" --since 5m 2>/dev/null || true
   fail "Test fehlgeschlagen."
 fi
+END_TIME="$(date +%s)"     # Endzeit: Resultat liegt im Out-Bucket
+DURATION=$((END_TIME - START_TIME))
 
 # --- 3. Download --------------------------------------------------------------
 aws s3 cp "s3://$OUT_BUCKET/$RESULT_KEY" "$RESULT_FILE" --only-show-errors
@@ -76,4 +79,5 @@ else
 fi
 echo "-------------------------------------------------------------------"
 echo "  Erkannt: $COUNT   |   Nicht erkannte Gesichter: $UNKNOWN"
+echo "  Dauer vom Upload bis zum Resultat: $DURATION Sekunden"
 echo "==================================================================="

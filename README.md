@@ -111,7 +111,7 @@ flowchart LR
 ## 5. Inbetriebnahme
 
 ```bash
-git clone <URL-dieses-Repositorys>
+git clone https://github.com/1208zhzhz/m346-facerecognition.git
 cd m346-facerecognition
 chmod +x scripts/*.sh
 ./scripts/init.sh
@@ -142,15 +142,16 @@ PROJECT_PREFIX=team7 ./scripts/test.sh
 ./scripts/test.sh test/images/<foto>.jpg
 ```
 
-Ohne Parameter wird das erste Bild aus `test/images/` verwendet. Das Skript lädt das Foto hoch, wartet auf die Analyse, speichert das JSON in `test/results/` und gibt die erkannten Personen aus:
+Ohne Parameter wird das erste Bild aus `test/images/` verwendet. Das Skript lädt das Foto hoch, wartet auf die Analyse, speichert das JSON in `test/results/` und gibt die erkannten Personen sowie die Dauer bis zum Resultat aus (Beispiel):
 
 ```text
 ==================== Erkannte Persönlichkeiten ====================
   Name                                MatchConfidence
   ----------------------------------- ---------------
-  <Name>                              99.95 %
+  Dwayne Johnson                       99.99 %
 -------------------------------------------------------------------
   Erkannt: 1   |   Nicht erkannte Gesichter: 0
+  Dauer vom Upload bis zum Resultat: 3 Sekunden
 ===================================================================
 ```
 
@@ -184,7 +185,8 @@ aws logs tail /aws/lambda/m346-facerec-lambda --since 10m
 ## 7. Aufräumen
 
 ```bash
-./scripts/cleanup.sh
+./scripts/cleanup.sh       # mit Rückfrage
+./scripts/cleanup.sh -y    # ohne Rückfrage
 ```
 
 Löscht beide Buckets inkl. Inhalt, die Lambda-Funktion und die Log-Gruppe.

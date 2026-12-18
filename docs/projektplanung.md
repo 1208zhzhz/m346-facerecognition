@@ -21,15 +21,15 @@
 | 4 | S3-Trigger und Berechtigung im Init-Skript | P1 | 08.12. | erledigt (17.12.) |
 | 5 | Kommentare, Autor, Datum und Quellen in allen Code-Dateien | P1 | 10.12. | erledigt (17.12.) |
 | 6 | Test-Skript (Upload, Warten, Download, Ausgabe) | P1 | 10.12. | erledigt (17.12.) |
-| 7 | Test-Skript lesen und prüfen | P2 | 17.12. | offen |
-| 7a | `test.sh`: Dauer vom Upload bis zum Resultat messen und ausgeben | P2 | 17.12. | offen |
-| 7b | `cleanup.sh`: Option `-y` zum Löschen ohne Rückfrage | P2 | 17.12. | offen |
+| 7 | Test-Skript lesen und prüfen | P2 | 17.12. | erledigt (18.12.) |
+| 7a | `test.sh`: Dauer vom Upload bis zum Resultat messen und ausgeben | P2 | 17.12. | erledigt (18.12.) |
+| 7b | `cleanup.sh`: Option `-y` zum Löschen ohne Rückfrage | P2 | 17.12. | erledigt (18.12.) |
 | 8 | Cleanup-Skript, Idempotenz beider Skripte | P1 | 12.12. | erledigt (17.12.) |
 | 9 | README mit Architektur, Inbetriebnahme, Verwendung | P1 | 15.12. | erledigt (17.12.) |
 | 10 | Testfall T3 durchführen und protokollieren | P1 | 17.12. | erledigt (18.12.) |
-| 11 | Testfälle T1, T2 und T4 durchführen und protokollieren | P2 | 17.12. | offen |
+| 11 | Testfälle T1, T2 und T4 durchführen und protokollieren | P2 | 17.12. | erledigt (18.12.) |
 | 12 | KI-Deklaration und Probleme nachführen | P1 | 17.12. | erledigt (18.12.) |
-| 13 | Gesamtfazit Testprotokoll | P2 | 18.12. | offen |
+| 13 | Gesamtfazit Testprotokoll | P2 | 18.12. | erledigt (18.12.) |
 | 14 | Schlusskontrolle: Inbetriebnahme gemäss README auf frischem Lab | P2 | 18.12. | offen |
 | 15 | Abgabe (Link per Teams an Lehrperson) | P1 | 18.12.2026 | erledigt (18.12.) |
 

@@ -24,7 +24,7 @@ print_components
 # --- 1. Buckets ---------------------------------------------------------------
 create_bucket() {
   local bucket="$1"
-  if aws s3api head-bucket --bucket "$bucket" 2>/dev/null; then
+  if aws s3api head-bucket --bucket "$bucket" >/dev/null 2>&1; then
     ok "Bucket existiert bereits: $bucket"
     return
   fi

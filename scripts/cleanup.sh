@@ -1,21 +1,23 @@
 #!/usr/bin/env bash
------------------------------------------------------------------------------
-cleanup.sh – entfernt alle Komponenten des FaceRecognition-Service
-(Buckets inkl. Inhalt, Lambda-Funktion, CloudWatch-Log-Gruppe)
+# -----------------------------------------------------------------------------
+# cleanup.sh – entfernt alle Komponenten des FaceRecognition-Service
+# (Buckets inkl. Inhalt, Lambda-Funktion, CloudWatch-Log-Gruppe)
 #
-Aufruf: ./scripts/cleanup.sh       (mit Rückfrage)
-./scripts/cleanup.sh -y    (ohne Rückfrage)
+# Aufruf: ./scripts/cleanup.sh       (mit Rückfrage)
+#         ./scripts/cleanup.sh -y    (ohne Rückfrage)
 #
-Autoren: Deniz Kurt, Rostyslav Kulynych
-Datum:   18.12.2026 (Option -y ergänzt durch Rostyslav Kulynych)
------------------------------------------------------------------------------
+# Autoren: Deniz Kurt, Rostyslav Kulynych
+# Datum:   18.12.2026 (Option -y ergänzt durch Rostyslav Kulynych)
+# Quellen: https://docs.aws.amazon.com/cli/latest/reference/s3/rb.html
+#          https://docs.aws.amazon.com/cli/latest/reference/lambda/delete-function.html
+# -----------------------------------------------------------------------------
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 require_tools aws
 load_config
 
-Option -y: ohne Rückfrage löschen
+# Option -y: ohne Rückfrage löschen
 AUTO_CONFIRM=false
 if [[ "${1:-}" == "-y" ]]; then
   AUTO_CONFIRM=true
@@ -26,7 +28,7 @@ print_components
 
 if [[ "$AUTO_CONFIRM" == false ]]; then
   read -r -p "Wirklich löschen? (j/N) " answer
-  [[ "$answer" =~ ^[jJyY]$ ]]  { info "Abgebrochen."; exit 0; }
+  [[ "$answer" =~ ^[jJyY]$ ]] || { info "Abgebrochen."; exit 0; }
 else
   info "Option -y gesetzt, lösche ohne Rückfrage."
 fi
@@ -48,6 +50,6 @@ else
 fi
 
 aws logs delete-log-group --log-group-name "/aws/lambda/$LAMBDA_NAME" 2>/dev/null \
-  && ok "Log-Gruppe gelöscht"  true
+  && ok "Log-Gruppe gelöscht" || true
 
 ok "Aufräumen abgeschlossen."
